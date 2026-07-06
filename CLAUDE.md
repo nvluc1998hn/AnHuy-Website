@@ -38,6 +38,8 @@ These are dictated by the buildless setup and must be followed or the app breaks
 
 **Styling** — `src/styles.css` is only a list of `@import`s; real CSS lives in `src/styles/*.css`, split per feature (header, hero, category-listing, product-detail, etc.). Scroll-in animations use the `.reveal` class observed by `useScrollReveal`, which adds `.is-visible` on intersection.
 
+- **Typography tokens** live in `:root` in `src/styles/base.css` and are the single source of truth: `--font-sans` (body, small uppercase labels) and `--font-serif` (all large headings), plus the heading size scale `--text-hero` > `--text-display` > `--text-title` > `--text-subtitle` > `--text-heading`. Never hardcode `font-family` or heading `clamp(...)` sizes in feature CSS — reference these variables so every screen stays consistent.
+
 ## When adding a feature
 
 1. Create the `.jsx`/`.js` file as an IIFE that assigns to `window`.

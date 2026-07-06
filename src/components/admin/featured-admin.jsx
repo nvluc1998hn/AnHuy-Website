@@ -73,6 +73,7 @@ function FeaturedAdmin() {
   const [loading, setLoading] = featuredUseState(false);
   const [saving, setSaving] = featuredUseState(false);
   const [uploading, setUploading] = featuredUseState('');
+  const [cropTarget, setCropTarget] = featuredUseState(null);
   const [toast, setToast] = featuredUseState(null);
 
   function showToast(text, type = 'success') {
@@ -225,10 +226,14 @@ function FeaturedAdmin() {
     }
   }
 
-  async function handleImageUpload(event, fieldName, bucketFieldName) {
+  function handleImageUpload(event, fieldName, bucketFieldName) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    setCropTarget({ file, fieldName, bucketFieldName });
+  }
 
+  async function uploadItemImage(file, fieldName, bucketFieldName) {
     setUploading(fieldName);
     setToast(null);
 
@@ -246,7 +251,6 @@ function FeaturedAdmin() {
       showToast(error.message || 'Không upload được ảnh.', 'error');
     } finally {
       setUploading('');
-      event.target.value = '';
     }
   }
 
@@ -401,6 +405,20 @@ function FeaturedAdmin() {
               <input type="file" accept="image/*" onChange={(event) => handleImageUpload(event, 'hover_image_storage_key', 'hover_image_storage_bucket')} disabled={Boolean(uploading)} />
               <span>{uploading === 'hover_image_storage_key' ? 'Đang upload...' : 'Chọn ảnh hover'}</span>
             </label>
+
+            {cropTarget && (
+              <window.ImageCropModal
+                files={[cropTarget.file]}
+                defaultFrame="portrait"
+                title="Căn chỉnh ảnh nổi bật"
+                onCancel={() => setCropTarget(null)}
+                onComplete={(croppedFiles) => {
+                  const { fieldName, bucketFieldName } = cropTarget;
+                  setCropTarget(null);
+                  uploadItemImage(croppedFiles[0], fieldName, bucketFieldName);
+                }}
+              />
+            )}
 
             <div className="admin-form-grid">
               <label>

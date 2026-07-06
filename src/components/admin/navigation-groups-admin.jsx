@@ -98,6 +98,7 @@ function NavigationGroupsAdmin({ initialPanel = 'groups' }) {
   const [loading, setLoading] = navUseState(false);
   const [saving, setSaving] = navUseState(false);
   const [uploading, setUploading] = navUseState(false);
+  const [cropTarget, setCropTarget] = navUseState(null);
   const [toast, setToast] = navUseState(null);
 
   function showToast(text, type = 'success') {
@@ -282,10 +283,14 @@ function NavigationGroupsAdmin({ initialPanel = 'groups' }) {
     }
   }
 
-  async function handleImageUpload(event) {
+  function handleImageUpload(event) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    setCropTarget({ file, kind: 'group' });
+  }
 
+  async function uploadGroupImage(file) {
     setUploading(true);
     setToast(null);
 
@@ -302,14 +307,17 @@ function NavigationGroupsAdmin({ initialPanel = 'groups' }) {
       showToast(error.message || 'Không upload được ảnh.', 'error');
     } finally {
       setUploading(false);
-      event.target.value = '';
     }
   }
 
-  async function handleItemImageUpload(event) {
+  function handleItemImageUpload(event) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    setCropTarget({ file, kind: 'item' });
+  }
 
+  async function uploadItemImage(file) {
     setUploading(true);
     setToast(null);
 
@@ -326,7 +334,6 @@ function NavigationGroupsAdmin({ initialPanel = 'groups' }) {
       showToast(error.message || 'Không upload được ảnh item.', 'error');
     } finally {
       setUploading(false);
-      event.target.value = '';
     }
   }
 
@@ -386,6 +393,21 @@ function NavigationGroupsAdmin({ initialPanel = 'groups' }) {
           <p>{toast.text}</p>
           <button type="button" onClick={() => setToast(null)} aria-label="Đóng thông báo">×</button>
         </div>
+      )}
+
+      {cropTarget && (
+        <window.ImageCropModal
+          files={[cropTarget.file]}
+          defaultFrame={cropTarget.kind === 'item' ? 'circle' : 'portrait'}
+          title={cropTarget.kind === 'item' ? 'Căn chỉnh ảnh menu item' : 'Căn chỉnh ảnh nhóm menu'}
+          onCancel={() => setCropTarget(null)}
+          onComplete={(croppedFiles) => {
+            const { kind } = cropTarget;
+            setCropTarget(null);
+            if (kind === 'item') uploadItemImage(croppedFiles[0]);
+            else uploadGroupImage(croppedFiles[0]);
+          }}
+        />
       )}
 
       <div className="admin-products-layout admin-navigation-layout">

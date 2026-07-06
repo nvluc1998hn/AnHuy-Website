@@ -6,6 +6,18 @@
   --line: #d9cec4;
   --lacquer: #7f1716;
   --gold: #b28a55;
+
+  /* Typography — mọi font-family/cỡ tiêu đề phải tham chiếu các token này,
+     không viết cứng tên font trong file feature. */
+  --font-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Thang cỡ chữ tiêu đề dùng chung giữa các màn hình */
+  --text-hero: clamp(44px, 8vw, 92px);      /* hero trang chủ */
+  --text-display: clamp(36px, 4.8vw, 56px); /* tiêu đề mở đầu trang / section lớn */
+  --text-title: clamp(28px, 3.5vw, 42px);   /* tiêu đề trang, tiêu đề section */
+  --text-subtitle: clamp(24px, 2.8vw, 34px);/* tiêu đề phụ, khối trung */
+  --text-heading: clamp(18px, 2vw, 24px);   /* tiêu đề khối nhỏ, form */
 }
 
 * {
@@ -20,7 +32,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: #fffaf6;
-  font-family: "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-sans);
   letter-spacing: 0;
 }
 
@@ -90,7 +102,7 @@ img {
     var(--soft);
   color: rgba(35, 31, 32, 0.45);
   content: "ANHUY";
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   letter-spacing: 0.2em;
 }
 
@@ -117,8 +129,8 @@ img {
 
 .app-error h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(28px, 4vw, 44px);
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
   font-weight: 500;
 }
 

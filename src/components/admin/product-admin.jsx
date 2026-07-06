@@ -158,6 +158,7 @@ function ProductAdmin() {
   const [loading, setLoading] = adminUseState(false);
   const [saving, setSaving] = adminUseState(false);
   const [uploadingImage, setUploadingImage] = adminUseState(false);
+  const [cropFiles, setCropFiles] = adminUseState(null);
   const [toast, setToast] = adminUseState(null);
   const [query, setQuery] = adminUseState('');
 
@@ -276,10 +277,14 @@ function ProductAdmin() {
     }
   }
 
-  async function handleImageUpload(event) {
+  function handleImageUpload(event) {
     const files = [...(event.target.files || [])];
+    event.target.value = '';
     if (!files.length) return;
+    setCropFiles(files);
+  }
 
+  async function uploadProductImages(files) {
     setUploadingImage(true);
     setToast(null);
 
@@ -313,7 +318,6 @@ function ProductAdmin() {
       showToast(error.message || 'Không upload được ảnh.', 'error');
     } finally {
       setUploadingImage(false);
-      event.target.value = '';
     }
   }
 
@@ -498,6 +502,19 @@ function ProductAdmin() {
             <input type="file" accept="image/*" multiple onChange={handleImageUpload} disabled={uploadingImage} />
             <span>{uploadingImage ? 'Đang upload...' : 'Chọn một hoặc nhiều ảnh từ máy của bạn'}</span>
           </label>
+
+          {cropFiles && (
+            <window.ImageCropModal
+              files={cropFiles}
+              defaultFrame="portrait"
+              title="Căn chỉnh ảnh sản phẩm"
+              onCancel={() => setCropFiles(null)}
+              onComplete={(croppedFiles) => {
+                setCropFiles(null);
+                uploadProductImages(croppedFiles);
+              }}
+            />
+          )}
 
           <div className="admin-image-manager">
             <div className="admin-image-manager-head">

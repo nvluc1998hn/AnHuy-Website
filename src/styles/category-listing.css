@@ -26,8 +26,8 @@
 
 .category-sidebar h1 {
   margin: 28px 0 16px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 32px;
+  font-family: var(--font-serif);
+  font-size: var(--text-subtitle);
   font-weight: 400;
   text-transform: uppercase;
 }
@@ -229,7 +229,7 @@
 .category-product-image.empty {
   display: grid;
   color: rgba(35, 31, 32, 0.38);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: 22px;
   letter-spacing: 0.18em;
 }

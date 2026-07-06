@@ -40,6 +40,7 @@ function PartnersAdmin() {
   const [loading, setLoading] = partnerUseState(false);
   const [saving, setSaving] = partnerUseState(false);
   const [uploading, setUploading] = partnerUseState(false);
+  const [cropFile, setCropFile] = partnerUseState(null);
   const [toast, setToast] = partnerUseState(null);
 
   const previewUrl = buildLogoUrl(form.image_storage_key);
@@ -95,10 +96,14 @@ function PartnersAdmin() {
     setForm(emptyPartnerForm);
   }
 
-  async function handleLogoUpload(event) {
+  function handleLogoUpload(event) {
     const file = event.target.files?.[0];
+    event.target.value = '';
     if (!file) return;
+    setCropFile(file);
+  }
 
+  async function uploadLogo(file) {
     setUploading(true);
     setToast(null);
 
@@ -114,7 +119,6 @@ function PartnersAdmin() {
       showToast(error.message || 'Không upload được logo.', 'error');
     } finally {
       setUploading(false);
-      event.target.value = '';
     }
   }
 
@@ -230,6 +234,19 @@ function PartnersAdmin() {
             <input type="file" accept="image/*" onChange={handleLogoUpload} disabled={uploading} />
             <span>{uploading ? 'Đang upload...' : 'Chọn logo'}</span>
           </label>
+
+          {cropFile && (
+            <window.ImageCropModal
+              files={[cropFile]}
+              defaultFrame="square"
+              title="Căn chỉnh logo đối tác"
+              onCancel={() => setCropFile(null)}
+              onComplete={(croppedFiles) => {
+                setCropFile(null);
+                uploadLogo(croppedFiles[0]);
+              }}
+            />
+          )}
 
           <div className="admin-form-grid">
             <label>

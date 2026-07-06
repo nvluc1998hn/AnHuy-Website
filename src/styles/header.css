@@ -234,8 +234,8 @@
 
 .category-mega-menu h3 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(28px, 2.7vw, 40px);
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.1;
@@ -313,7 +313,7 @@
   border-radius: 999px;
   background: #e9ded2;
   color: rgba(47, 40, 37, 0.36);
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-serif);
   font-size: 15px;
   letter-spacing: 0.14em;
 }
@@ -364,8 +364,8 @@
 
 .mega-menu h3 {
   margin: 0 0 14px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
+  font-family: var(--font-serif);
+  font-size: var(--text-subtitle);
   font-weight: 400;
   text-transform: uppercase;
 }

@@ -1,0 +1,186 @@
+.crop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(23, 18, 16, 0.62);
+}
+
+.crop-panel {
+  display: grid;
+  gap: 14px;
+  width: min(480px, 100%);
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 22px 24px 24px;
+  border: 1px solid var(--line);
+  background: #fffaf6;
+  box-shadow: 0 28px 64px rgba(35, 31, 32, 0.28);
+}
+
+.crop-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.crop-head h3 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 500;
+}
+
+.crop-progress {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.crop-frame-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crop-frame-picker button {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.crop-frame-picker button:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.crop-frame-picker button.active {
+  border-color: var(--lacquer);
+  background: var(--lacquer);
+  color: #fffaf6;
+}
+
+.crop-stage {
+  position: relative;
+  justify-self: center;
+  overflow: hidden;
+  background: #201b18;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.crop-stage:active {
+  cursor: grabbing;
+}
+
+.crop-stage img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  pointer-events: none;
+}
+
+.crop-mask {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  border: 2px solid rgba(255, 250, 246, 0.92);
+  box-shadow: 0 0 0 999px rgba(23, 18, 16, 0.55);
+  pointer-events: none;
+}
+
+.crop-mask.round {
+  border-radius: 999px;
+}
+
+.crop-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 250, 246, 0.75);
+  font-size: 13px;
+}
+
+.crop-error {
+  color: #f0b5ad;
+}
+
+.crop-zoom {
+  display: grid;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.crop-zoom input {
+  width: 100%;
+  accent-color: var(--lacquer);
+}
+
+.crop-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.crop-actions button {
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.crop-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.crop-actions .crop-keep:hover:not(:disabled),
+.crop-actions .crop-cancel:hover:not(:disabled) {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.crop-actions .crop-confirm {
+  border-color: var(--lacquer);
+  background: var(--lacquer);
+  color: #fffaf6;
+}
+
+.crop-actions .crop-confirm:hover:not(:disabled) {
+  background: #5f1110;
+}

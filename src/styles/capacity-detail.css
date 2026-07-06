@@ -43,8 +43,8 @@
 .capacity-hero-copy h1 {
   max-width: 520px;
   margin: 0 auto;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(40px, 4.85vw, 62px);
+  font-family: var(--font-serif);
+  font-size: var(--text-display);
   font-weight: 500;
   letter-spacing: 0;
   line-height: 1.22;
@@ -162,8 +162,8 @@
 .capacity-range h2,
 .capacity-commitment h2 {
   margin: 0;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(20px, 1.65vw, 25px);
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
   font-weight: 500;
   line-height: 1.25;
   text-transform: uppercase;
@@ -294,7 +294,7 @@
 }
 
 .capacity-commitment-head h2 {
-  font-size: clamp(24px, 2.8vw, 32px);
+  font-size: var(--text-subtitle);
 }
 
 .capacity-commitment-head .capacity-title-line {
@@ -408,10 +408,6 @@
 
   .capacity-hero-copy {
     padding: 42px 22px 34px;
-  }
-
-  .capacity-hero-copy h1 {
-    font-size: clamp(38px, 9vw, 54px);
   }
 
   .capacity-hero-image {

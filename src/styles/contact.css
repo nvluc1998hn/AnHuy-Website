@@ -18,8 +18,9 @@
 .contact-hero h1 {
   margin: 14px 0 0;
   color: var(--ink);
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  font-weight: 500;
   letter-spacing: 0.01em;
 }
 
@@ -56,8 +57,9 @@
 .contact-form h2,
 .contact-success h2 {
   margin: 0 0 20px;
-  font-size: clamp(17px, 2vw, 21px);
-  font-weight: 700;
+  font-family: var(--font-serif);
+  font-size: var(--text-heading);
+  font-weight: 600;
   letter-spacing: 0.01em;
 }
 
