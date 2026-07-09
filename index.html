@@ -43,7 +43,11 @@
       name="twitter:image"
       content="https://pub-adb46506c121483a813c92eba32ee898.r2.dev/hero-header/hero-pic-anhuy-1.jpg"
     />
-    <link rel="stylesheet" href="/src/styles.css?v=press-media" />
+    <!-- CKEditor 5 (bản CDN 43.3.1 - bản cuối trước khi bắt buộc license key,
+         dùng miễn phí không cần key). Dùng cho editor rich text ở trang admin. -->
+    <link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.css" />
+    <script src="https://cdn.ckeditor.com/ckeditor5/43.3.1/ckeditor5.umd.js"></script>
+    <link rel="stylesheet" href="/src/styles.css?v=price-style" />
     <script
       crossorigin
       src="https://unpkg.com/react@18/umd/react.production.min.js"
@@ -133,7 +137,7 @@
     <script
       type="text/babel"
       data-presets="react"
-      src="/src/components/pages/product-detail.jsx?v=image-zoom"
+      src="/src/components/pages/product-detail.jsx?v=price-style"
     ></script>
     <script
       type="text/babel"
@@ -148,7 +152,12 @@
     <script
       type="text/babel"
       data-presets="react"
-      src="/src/components/admin/product-admin.jsx?v=care-return-fields"
+      src="/src/components/admin/rich-text-editor.jsx?v=ckeditor43"
+    ></script>
+    <script
+      type="text/babel"
+      data-presets="react"
+      src="/src/components/admin/product-admin.jsx?v=rich-text"
     ></script>
     <script
       type="text/babel"

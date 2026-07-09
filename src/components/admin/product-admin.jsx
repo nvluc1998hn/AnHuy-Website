@@ -428,20 +428,32 @@ function ProductAdmin() {
             </label>
           </div>
 
-          <label>
-            Mô tả
-            <textarea rows="4" value={form.description} onChange={(event) => updateField('description', event.target.value)} />
-          </label>
+          <div className="admin-rte-field">
+            <span>Mô tả</span>
+            <window.RichTextEditor
+              value={form.description}
+              onChange={(html) => updateField('description', html)}
+              placeholder="Mô tả sản phẩm, câu chuyện, đặc điểm nổi bật..."
+            />
+          </div>
 
-          <label>
-            Hướng dẫn bảo quản
-            <textarea rows="4" value={form.care_guide} onChange={(event) => updateField('care_guide', event.target.value)} placeholder="Lau bằng khăn mềm, tránh ngâm nước, tránh ánh nắng trực tiếp..." />
-          </label>
+          <div className="admin-rte-field">
+            <span>Hướng dẫn bảo quản</span>
+            <window.RichTextEditor
+              value={form.care_guide}
+              onChange={(html) => updateField('care_guide', html)}
+              placeholder="Lau bằng khăn mềm, tránh ngâm nước, tránh ánh nắng trực tiếp..."
+            />
+          </div>
 
-          <label>
-            Chính sách đổi trả
-            <textarea rows="4" value={form.return_policy} onChange={(event) => updateField('return_policy', event.target.value)} placeholder="Đổi trả trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất..." />
-          </label>
+          <div className="admin-rte-field">
+            <span>Chính sách đổi trả</span>
+            <window.RichTextEditor
+              value={form.return_policy}
+              onChange={(html) => updateField('return_policy', html)}
+              placeholder="Đổi trả trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất..."
+            />
+          </div>
 
           <div className="admin-form-grid">
             <label>
