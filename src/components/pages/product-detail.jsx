@@ -42,6 +42,17 @@ function buildBreadcrumbTrail(product) {
   return trail;
 }
 
+// Nội dung mô tả/bảo quản/đổi trả được nhập bằng rich text (HTML) từ trang admin.
+// Render an toàn qua dangerouslySetInnerHTML; dữ liệu cũ dạng text thuần vẫn hiển thị đúng.
+function RichText({ html, className }) {
+  return (
+    <div
+      className={`rich-text ${className || ''}`.trim()}
+      dangerouslySetInnerHTML={{ __html: html || '' }}
+    />
+  );
+}
+
 function ProductImage({ image, productName }) {
   if (!image?.src) {
     return <span className="product-detail-placeholder">ANHUY</span>;
@@ -215,8 +226,10 @@ function ProductDetail({ route }) {
         <article className="product-detail-info">
           {/* <span className="product-detail-type">{productType}</span> */}
           <h1>{product.name}</h1>
-          <strong>{formatCurrency(product.price)}</strong>
-          <p>{description}</p>
+          <strong className={`product-price ${product.price === 0 ? 'is-contact' : ''}`.trim()}>
+            {product.price === 0 ? 'Liên hệ trực tiếp' : formatCurrency(product.price)}
+          </strong>
+          {/* <RichText html={description} /> */}
 
           <dl className="product-specs">
             <div>
@@ -276,19 +289,19 @@ function ProductDetail({ route }) {
         <aside className="product-story-card">
           <section>
             <h3>Câu chuyện sản phẩm</h3>
-            <p>{description}</p>
+            <RichText html={description} />
           </section>
           <details>
             <summary>Hướng dẫn bảo quản</summary>
-            <p>{careGuide}</p>
+            <RichText html={careGuide} />
           </details>
           <details>
             <summary>Chính sách đổi trả</summary>
-            <p>{returnPolicy}</p>
+            <RichText html={returnPolicy} />
           </details>
           <details>
             <summary>Giao hàng & thanh toán</summary>
-            <p>{product.size || description}</p>
+            {product.size ? <p>{product.size}</p> : <RichText html={description} />}
           </details>
         </aside>
       </div>
@@ -297,14 +310,13 @@ function ProductDetail({ route }) {
         <div className="product-tabs-nav">
           <button className={activeTab === 'description' ? 'active' : ''} type="button" onClick={() => setActiveTab('description')}>Mô tả sản phẩm</button>
           <button className={activeTab === 'technical' ? 'active' : ''} type="button" onClick={() => setActiveTab('technical')}>Chi tiết kỹ thuật</button>
-          <button className={activeTab === 'review' ? 'active' : ''} type="button" onClick={() => setActiveTab('review')}>Đánh giá</button>
         </div>
 
         <div className="product-tab-content">
           <div>
             {activeTab === 'description' && (
               <>
-                <p>{description}</p>
+                <RichText html={description} />
                 <p>Sản phẩm thích hợp để trưng bày, dùng trà, bàn khách hoặc làm quà tặng ý nghĩa.</p>
               </>
             )}
@@ -315,7 +327,6 @@ function ProductDetail({ route }) {
                 <div><dt>Bộ sưu tập</dt><dd>{product.collection || 'Đang cập nhật'}</dd></div>
               </dl>
             )}
-            {activeTab === 'review' && <p>Chưa có đánh giá nào cho sản phẩm này.</p>}
           </div>
           <div className="product-tab-image">
             <ProductImage image={selectedImage || product.primaryImage} productName={product.name} />

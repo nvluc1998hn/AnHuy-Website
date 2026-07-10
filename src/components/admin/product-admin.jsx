@@ -1,5 +1,5 @@
 (function () {
-const { useEffect: adminUseEffect, useMemo: adminUseMemo, useState: adminUseState } = React;
+const { useEffect: adminUseEffect, useMemo: adminUseMemo, useRef: adminUseRef, useState: adminUseState } = React;
 
 const emptyForm = {
   id: '',
@@ -40,6 +40,12 @@ function formatCurrency(value) {
 function formatPriceInput(value) {
   const digits = String(value ?? '').replace(/\D/g, '');
   return digits ? Number(digits).toLocaleString('vi-VN') : '';
+}
+
+function clampFormWidth(value, layoutElement) {
+  const layoutWidth = layoutElement?.getBoundingClientRect().width || window.innerWidth;
+  const maxWidth = Math.max(360, Math.min(760, layoutWidth - 420));
+  return Math.round(Math.min(maxWidth, Math.max(360, value)));
 }
 
 function buildForm(product) {
@@ -161,9 +167,56 @@ function ProductAdmin() {
   const [cropFiles, setCropFiles] = adminUseState(null);
   const [toast, setToast] = adminUseState(null);
   const [query, setQuery] = adminUseState('');
+  const [adminFormWidth, setAdminFormWidth] = adminUseState(430);
+  const adminLayoutRef = adminUseRef(null);
 
   function showToast(text, type = 'success') {
     setToast({ text, type });
+  }
+
+  function updateFormWidth(width) {
+    setAdminFormWidth(clampFormWidth(width, adminLayoutRef.current));
+  }
+
+  function startLayoutResize(event) {
+    if (event.button !== undefined && event.button !== 0) return;
+    if (!adminLayoutRef.current) return;
+
+    event.preventDefault();
+
+    const startX = event.clientX;
+    const startWidth = adminFormWidth;
+    const layoutElement = adminLayoutRef.current;
+
+    function handlePointerMove(moveEvent) {
+      setAdminFormWidth(clampFormWidth(startWidth + moveEvent.clientX - startX, layoutElement));
+    }
+
+    function stopResize() {
+      document.body.classList.remove('admin-resizing');
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', stopResize);
+      window.removeEventListener('pointercancel', stopResize);
+    }
+
+    document.body.classList.add('admin-resizing');
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', stopResize);
+    window.addEventListener('pointercancel', stopResize);
+  }
+
+  function handleResizerKeyDown(event) {
+    const step = event.shiftKey ? 64 : 24;
+
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      updateFormWidth(adminFormWidth - step);
+    }
+
+    if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      updateFormWidth(adminFormWidth + step);
+    }
   }
 
   async function loadData({ silent = false } = {}) {
@@ -390,7 +443,11 @@ function ProductAdmin() {
         </div>
       )}
 
-      <div className="admin-products-layout">
+      <div
+        className="admin-products-layout admin-products-resizable-layout"
+        ref={adminLayoutRef}
+        style={{ '--admin-form-width': `${adminFormWidth}px` }}
+      >
         <form className="admin-product-form" onSubmit={handleSubmit}>
           <div className="admin-form-title">
             <h2>{form.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm'}</h2>
@@ -428,20 +485,32 @@ function ProductAdmin() {
             </label>
           </div>
 
-          <label>
-            Mô tả
-            <textarea rows="4" value={form.description} onChange={(event) => updateField('description', event.target.value)} />
-          </label>
+          <div className="admin-rte-field">
+            <span>Mô tả</span>
+            <window.RichTextEditor
+              value={form.description}
+              onChange={(html) => updateField('description', html)}
+              placeholder="Mô tả sản phẩm, câu chuyện, đặc điểm nổi bật..."
+            />
+          </div>
 
-          <label>
-            Hướng dẫn bảo quản
-            <textarea rows="4" value={form.care_guide} onChange={(event) => updateField('care_guide', event.target.value)} placeholder="Lau bằng khăn mềm, tránh ngâm nước, tránh ánh nắng trực tiếp..." />
-          </label>
+          <div className="admin-rte-field">
+            <span>Hướng dẫn bảo quản</span>
+            <window.RichTextEditor
+              value={form.care_guide}
+              onChange={(html) => updateField('care_guide', html)}
+              placeholder="Lau bằng khăn mềm, tránh ngâm nước, tránh ánh nắng trực tiếp..."
+            />
+          </div>
 
-          <label>
-            Chính sách đổi trả
-            <textarea rows="4" value={form.return_policy} onChange={(event) => updateField('return_policy', event.target.value)} placeholder="Đổi trả trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất..." />
-          </label>
+          <div className="admin-rte-field">
+            <span>Chính sách đổi trả</span>
+            <window.RichTextEditor
+              value={form.return_policy}
+              onChange={(html) => updateField('return_policy', html)}
+              placeholder="Đổi trả trong 7 ngày nếu sản phẩm lỗi do nhà sản xuất..."
+            />
+          </div>
 
           <div className="admin-form-grid">
             <label>
@@ -564,6 +633,18 @@ function ProductAdmin() {
             {saving ? 'Đang lưu...' : form.id ? 'Cập nhật sản phẩm' : 'Thêm sản phẩm'}
           </button>
         </form>
+
+        <button
+          type="button"
+          className="admin-layout-resizer"
+          onPointerDown={startLayoutResize}
+          onKeyDown={handleResizerKeyDown}
+          aria-label="Kéo để đổi độ rộng form nhập sản phẩm"
+          aria-orientation="vertical"
+          aria-valuemin="360"
+          aria-valuemax="760"
+          aria-valuenow={adminFormWidth}
+        />
 
         <div className="admin-products-list">
           <div className="admin-list-toolbar">

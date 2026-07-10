@@ -1,0 +1,36 @@
+.admin-rte-field {
+  display: grid;
+  gap: 8px;
+  color: #6f625a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Khung CKEditor trong form admin. */
+.rte-ck .ck-editor__editable {
+  min-height: 150px;
+  max-height: 360px;
+}
+
+.rte-ck .ck.ck-editor {
+  font-weight: 400;
+}
+
+.rte-ck .ck-editor__editable,
+.rte-ck .ck.ck-editor__main {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: #2a1d10;
+}
+
+/* Hiển thị rich text ở phía người dùng (trang chi tiết sản phẩm). */
+.rich-text h2 { font-size: 22px; margin: 0.4em 0; font-family: var(--font-serif); }
+.rich-text h3 { font-size: 20px; margin: 0.4em 0; font-family: var(--font-serif); }
+.rich-text h4 { font-size: 17px; margin: 0.4em 0; font-family: var(--font-serif); }
+.rich-text p { margin: 0 0 0.6em; }
+.rich-text p:last-child { margin-bottom: 0; }
+.rich-text ul,
+.rich-text ol { margin: 0 0 0.6em; padding-left: 1.4em; }
+.rich-text strong { font-weight: 700; }
+.rich-text em { font-style: italic; }
+.rich-text a { color: #9c6b2f; text-decoration: underline; }
