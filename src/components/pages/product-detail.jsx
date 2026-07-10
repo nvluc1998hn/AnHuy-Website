@@ -310,7 +310,6 @@ function ProductDetail({ route }) {
         <div className="product-tabs-nav">
           <button className={activeTab === 'description' ? 'active' : ''} type="button" onClick={() => setActiveTab('description')}>Mô tả sản phẩm</button>
           <button className={activeTab === 'technical' ? 'active' : ''} type="button" onClick={() => setActiveTab('technical')}>Chi tiết kỹ thuật</button>
-          <button className={activeTab === 'review' ? 'active' : ''} type="button" onClick={() => setActiveTab('review')}>Đánh giá</button>
         </div>
 
         <div className="product-tab-content">
@@ -328,7 +327,6 @@ function ProductDetail({ route }) {
                 <div><dt>Bộ sưu tập</dt><dd>{product.collection || 'Đang cập nhật'}</dd></div>
               </dl>
             )}
-            {activeTab === 'review' && <p>Chưa có đánh giá nào cho sản phẩm này.</p>}
           </div>
           <div className="product-tab-image">
             <ProductImage image={selectedImage || product.primaryImage} productName={product.name} />
