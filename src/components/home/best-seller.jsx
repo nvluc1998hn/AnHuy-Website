@@ -1,6 +1,5 @@
 (function () {
 const { useEffect: bestUseEffect, useState: bestUseState } = React;
-const fallbackProducts = Array.isArray(window.SiteData?.products) ? window.SiteData.products : [];
 
 function ProductTile({ product, featured = false, onSelect }) {
   const image = product.image_url || product.public_url || product.image;
@@ -67,7 +66,7 @@ function BestSeller() {
   const [section, setSection] = bestUseState({
     title: 'BEST SELLER',
     description: 'Khám phá những sản phẩm được yêu thích nhất',
-    items: fallbackProducts,
+    items: [],
   });
 
   bestUseEffect(() => {
@@ -76,15 +75,20 @@ function BestSeller() {
 
     window.FeaturedService.getFeaturedSection('best-seller')
       .then((data) => {
-        if (active && Array.isArray(data?.items) && data.items.length) {
+        if (active) {
           setSection({
-            title: data.title || 'BEST SELLER',
-            description: data.description || '',
-            items: data.items,
+            title: data?.title || 'BEST SELLER',
+            description: data?.description || '',
+            items: Array.isArray(data?.items) ? data.items : [],
           });
         }
       })
-      .catch((error) => console.warn(error));
+      .catch((error) => {
+        console.warn(error);
+        if (active) {
+          setSection((current) => ({ ...current, items: [] }));
+        }
+      });
     return () => {
       active = false;
     };
