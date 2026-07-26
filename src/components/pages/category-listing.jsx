@@ -58,7 +58,7 @@ const ProductCard = categoryMemo(function ProductCard({ product }) {
         <a href={`#product/${product.slug}`}>{product.name}</a>
         <button aria-label="Yêu thích">♡</button>
       </div>
-      <p>{formatCurrency(product.price)}</p>
+      <p className={!Number(product.price) ? 'is-contact' : ''}>{formatCurrency(product.price)}</p>
     </article>
   );
 });

@@ -183,6 +183,9 @@
   display: grid;
   justify-items: end;
   gap: 16px;
+  /* Không nuốt click ở vùng trống/panel-ẩn (nếu không sẽ chặn chạm các phần tử
+     phía sau như tab bottom-right). Chỉ nút và panel-đang-mở mới nhận click. */
+  pointer-events: none;
 }
 
 /* Bảng kênh liên hệ — ẩn mặc định, hiện khi mở. */
@@ -248,6 +251,7 @@
   width: 54px;
   height: 54px;
   padding: 0;
+  pointer-events: auto;
   border: 0;
   border-radius: 999px;
   background: linear-gradient(135deg, #2ec0de, #0d86a3);

@@ -5,8 +5,8 @@ const { useState: footerUseState, useEffect: footerUseEffect } = React;
 // Các kênh liên hệ: hiển thị trong bảng khi mở, và luân phiên (chạy) trên nút khi đóng.
 const CONTACT_CHANNELS = [
   { key: 'phone', label: 'Gọi miễn phí', href: 'tel:0889977118' },
-  { key: 'zalo', label: 'Zalo Chat', href: '#' },
-  { key: 'facebook', label: 'Facebook', href: '#' },
+  { key: 'zalo', label: 'Zalo Chat', href: 'https://zalo.me/0889977118' },
+  { key: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/anhuylacquer?locale=vi_VN' },
 ];
 
 function ChannelGlyph({ channel, size = 22 }) {
@@ -152,7 +152,7 @@ function Footer() {
 
       <div className="footer-bottom">
         <div className="socials">
-          <a href="#" aria-label="Facebook">
+          <a href="https://www.facebook.com/anhuylacquer?locale=vi_VN" target="_blank" rel="noreferrer" aria-label="Facebook">
             <FooterIcon name="facebook" size={17} />
           </a>
           <a href="#" aria-label="Instagram">

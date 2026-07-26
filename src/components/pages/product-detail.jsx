@@ -79,6 +79,7 @@ function ProductDetail({ route }) {
   const [zoomOpen, setZoomOpen] = detailUseState(false);
   const [zoomScale, setZoomScale] = detailUseState(1);
   const [zoomOrigin, setZoomOrigin] = detailUseState({ x: 50, y: 50 });
+  const [relatedProducts, setRelatedProducts] = detailUseState([]);
   const slug = getProductSlug(route);
 
   detailUseEffect(() => {
@@ -105,6 +106,21 @@ function ProductDetail({ route }) {
     const timer = window.setTimeout(() => setAdded(false), 1800);
     return () => window.clearTimeout(timer);
   }, [added]);
+
+  // Tải sản phẩm liên quan (cùng danh mục) sau khi sản phẩm chính đã có.
+  detailUseEffect(() => {
+    setRelatedProducts([]);
+    if (!product.id || !window.ProductService?.getRelatedProducts) return undefined;
+    let active = true;
+    window.ProductService.getRelatedProducts(product, 4)
+      .then((items) => {
+        if (active) setRelatedProducts(Array.isArray(items) ? items : []);
+      })
+      .catch((error) => console.warn(error));
+    return () => {
+      active = false;
+    };
+  }, [product.id]);
 
   // Khóa cuộn trang + đóng bằng phím Esc khi mở lightbox phóng to ảnh.
   detailUseEffect(() => {
@@ -331,6 +347,37 @@ function ProductDetail({ route }) {
           </ul>
         </div>
       </div>
+
+      {relatedProducts.length > 0 && (
+        <section className="product-related">
+          <h2>Có thể bạn quan tâm</h2>
+          {/* Tái dùng đúng lưới/card của trang category để giao diện đồng nhất. */}
+          <div className="category-grid">
+            {relatedProducts.map((item) => (
+              <article className="category-product" key={item.id}>
+                <a className={`category-product-image ${item.image ? '' : 'empty'}`} href={`#product/${item.slug}`}>
+                  {item.image ? (
+                    <img
+                      src={item.image}
+                      alt={item.alt || item.name}
+                      loading="lazy"
+                      decoding="async"
+                      onError={(event) => event.currentTarget.classList.add('image-fallback')}
+                    />
+                  ) : (
+                    <span>ANHUY</span>
+                  )}
+                </a>
+                <div className="category-product-meta">
+                  <a href={`#product/${item.slug}`}>{item.name}</a>
+                  <button aria-label="Yêu thích">♡</button>
+                </div>
+                <p className={!Number(item.price) ? 'is-contact' : ''}>{item.price === 0 ? 'Liên hệ trực tiếp' : formatCurrency(item.price)}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       {zoomOpen && (selectedImage || product.primaryImage)?.src && (
         <div className="product-zoom-overlay" onClick={() => setZoomOpen(false)}>

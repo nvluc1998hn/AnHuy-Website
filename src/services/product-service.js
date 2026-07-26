@@ -76,7 +76,72 @@
     };
   }
 
+  function getDescendantIds(categoryId, childrenByParentId) {
+    return (childrenByParentId[categoryId] || []).reduce(
+      (result, child) => result.concat(child.id, getDescendantIds(child.id, childrenByParentId)),
+      [],
+    );
+  }
+
+  // Sản phẩm liên quan: các sản phẩm khác cùng "nhóm" với sản phẩm đang xem.
+  // Nhóm = danh mục cha của danh mục lá (vd lá "Hộp Khăn Giấy" -> nhóm "HỘP")
+  // cùng toàn bộ nhánh con, để hiện được nhiều sản phẩm cùng loại. Loại chính nó.
+  async function getRelatedProducts(product, limit = 4) {
+    if (!hasSupabaseConfig() || !product?.id) return [];
+
+    const leafId = product.category_id || (product.categories || [])[0]?.id;
+    if (!leafId) return [];
+
+    const allCategories = await fetchJson(
+      'categories?select=id,parent_id,is_active&is_active=eq.true',
+    );
+    const byId = new Map(allCategories.map((category) => [category.id, category]));
+    const childrenByParentId = allCategories.reduce((result, category) => {
+      (result[category.parent_id] = result[category.parent_id] || []).push(category);
+      return result;
+    }, {});
+
+    // Đi lên 1 cấp tới danh mục nhóm (nếu có cha), rồi gom cả nhánh con.
+    const leaf = byId.get(leafId);
+    const rootId = leaf?.parent_id && byId.has(leaf.parent_id) ? leaf.parent_id : leafId;
+    const categoryIds = [...new Set([rootId, ...getDescendantIds(rootId, childrenByParentId)])];
+
+    const [relations, directProducts] = await Promise.all([
+      fetchJson(`product_categories?select=product_id&category_id=in.(${categoryIds.join(',')})`),
+      fetchJson(`products?select=id&status=eq.published&category_id=in.(${categoryIds.join(',')})`),
+    ]);
+    const relatedIds = [...new Set([
+      ...relations.map((relation) => relation.product_id),
+      ...directProducts.map((item) => item.id),
+    ])].filter((id) => id !== product.id);
+    if (!relatedIds.length) return [];
+
+    const idList = relatedIds.join(',');
+    const [products, images] = await Promise.all([
+      fetchJson(`products?select=id,name,slug,price,status,created_at&status=eq.published&id=in.(${idList})&order=created_at.desc`),
+      fetchJson(`product_images?select=product_id,storage_key,public_url,alt,is_primary,sort_order&product_id=in.(${idList})&order=sort_order.asc`),
+    ]);
+
+    const primaryImages = images.reduce((result, image) => {
+      if (!result[image.product_id] || image.is_primary) result[image.product_id] = image;
+      return result;
+    }, {});
+
+    return products
+      .filter((item) => item.id !== product.id)
+      .slice(0, limit)
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        slug: item.slug,
+        price: item.price,
+        image: buildAssetUrl(primaryImages[item.id]),
+        alt: primaryImages[item.id]?.alt || item.name,
+      }));
+  }
+
   window.ProductService = {
     getProductDetail,
+    getRelatedProducts,
   };
 })();

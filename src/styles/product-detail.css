@@ -464,6 +464,24 @@
   text-align: center;
 }
 
+/* Mục "Sản phẩm liên quan" dưới trang chi tiết — dùng lại .category-grid /
+   .category-product nên card trông y hệt trang danh mục. */
+.product-related {
+  margin-top: 56px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(217, 206, 196, 0.9);
+}
+
+.product-related > h2 {
+  margin: 0 0 26px;
+  font-family: var(--font-serif);
+  font-size: var(--text-subtitle);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  text-align: center;
+}
+
 .product-zoom-overlay {
   position: fixed;
   inset: 0;
@@ -615,9 +633,27 @@
     grid-template-columns: 1fr;
   }
 
+  /* Mobile: bỏ cuộn ngang (kéo tay không nhạy) -> lưới 2 cột, mỗi tab là ô lớn
+     dễ chạm (vùng chạm ~44px thay vì 16px), chữ dài tự xuống dòng. */
   .product-tabs-nav {
-    gap: 18px;
-    overflow-x: auto;
-    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    overflow: visible;
+    min-height: 0;
+    padding: 0;
+  }
+
+  .product-tabs-nav button {
+    padding: 14px 10px;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.3;
+    border-bottom: 1px solid rgba(217, 206, 196, 0.55);
+  }
+
+  /* Bỏ viền dưới cho 2 ô hàng cuối để không đè lên viền của cả thanh nav. */
+  .product-tabs-nav button:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
 }

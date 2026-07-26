@@ -275,6 +275,12 @@
   font-size: 13px;
 }
 
+/* "Liên hệ trực tiếp" (giá 0) tô tông vàng-nâu accent cho nổi, đồng bộ trang chi tiết. */
+.category-product p.is-contact {
+  color: #9c6b2f;
+  font-weight: 600;
+}
+
 .category-load-more {
   display: flex;
   justify-content: center;
