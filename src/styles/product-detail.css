@@ -17,7 +17,7 @@
 
 .product-detail-layout {
   display: grid;
-  grid-template-columns: 72px minmax(360px, 1.08fr) minmax(330px, 0.72fr) minmax(250px, 0.58fr);
+  grid-template-columns: 72px minmax(360px, 1.1fr) minmax(330px, 0.82fr);
   gap: clamp(18px, 3vw, 44px);
   align-items: start;
 }
@@ -130,13 +130,16 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
-  color: var(--lacquer);
+  /* Có giá tiền thật: dùng màu chữ trung tính (không tô đỏ). */
+  color: var(--ink);
 }
 
 .product-detail-info > .product-price.is-contact {
   padding-bottom: 0;
   border-bottom: none;
   font-size: clamp(19px, 2.2vw, 24px);
+  /* "Liên hệ trực tiếp": tông vàng-nâu accent của site cho hài hòa. */
+  color: #9c6b2f;
 }
 
 .product-detail-info > .product-price.is-contact::before {
@@ -146,7 +149,7 @@
   height: 7px;
   margin-right: 10px;
   border-radius: 50%;
-  background: var(--lacquer);
+  background: #9c6b2f;
   vertical-align: middle;
   transform: translateY(-2px);
 }
@@ -362,14 +365,18 @@
 
 .product-tabs-nav {
   display: flex;
-  gap: 42px;
+  gap: clamp(20px, 2.4vw, 42px);
   min-height: 58px;
   padding: 0 28px;
   border-bottom: 1px solid rgba(217, 206, 196, 0.9);
+  overflow-x: auto;
+  overflow-y: hidden;
 }
 
 .product-tabs-nav button {
   position: relative;
+  flex: 0 0 auto;
+  white-space: nowrap;
   color: var(--muted);
   font-size: 12px;
   font-weight: 700;
@@ -399,11 +406,30 @@
   padding: 28px;
 }
 
-.product-tab-content p {
-  margin: 0 0 18px;
+/* Đồng nhất chữ trong các tab (mô tả / bảo quản / đổi trả): dù nội dung là
+   <p>, danh sách <ul><li>, hay TEXT THÔ (không tag) thì đều cùng cỡ 13px,
+   màu muted, line-height 1.8 như phần "Mô tả sản phẩm".
+   Gán ngay lên container .rich-text để text thô không có <p> cũng ăn style. */
+.product-tab-content .rich-text,
+.product-tab-content p,
+.product-tab-content li {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.8;
+}
+
+.product-tab-content p {
+  margin: 0 0 18px;
+}
+
+.product-tab-content ul,
+.product-tab-content ol {
+  margin: 0 0 18px;
+  padding-left: 20px;
+}
+
+.product-tab-content li {
+  margin: 0 0 8px;
 }
 
 .product-tab-content dl {

@@ -286,30 +286,20 @@ function ProductDetail({ route }) {
           </ul>
         </article>
 
-        <aside className="product-story-card">
-          <section>
-            <h3>Câu chuyện sản phẩm</h3>
-            <RichText html={description} />
-          </section>
-          <details>
-            <summary>Hướng dẫn bảo quản</summary>
-            <RichText html={careGuide} />
-          </details>
-          <details>
-            <summary>Chính sách đổi trả</summary>
-            <RichText html={returnPolicy} />
-          </details>
-          <details>
-            <summary>Giao hàng & thanh toán</summary>
-            {product.size ? <p>{product.size}</p> : <RichText html={description} />}
-          </details>
-        </aside>
+        {/* Story card (cột phải) tạm ẩn theo yêu cầu:
+            - "Câu chuyện sản phẩm": tạm ẩn
+            - "Giao hàng & thanh toán": tạm ẩn
+            - "Hướng dẫn bảo quản" + "Chính sách đổi trả": đã chuyển xuống khu tab bên dưới.
+            Khôi phục: dựng lại aside.product-story-card và bỏ 2 tab care/return, đồng thời
+            trả grid-template-columns của .product-detail-layout về 4 cột. */}
       </div>
 
       <div className="product-detail-tabs">
         <div className="product-tabs-nav">
           <button className={activeTab === 'description' ? 'active' : ''} type="button" onClick={() => setActiveTab('description')}>Mô tả sản phẩm</button>
           <button className={activeTab === 'technical' ? 'active' : ''} type="button" onClick={() => setActiveTab('technical')}>Chi tiết kỹ thuật</button>
+          <button className={activeTab === 'care' ? 'active' : ''} type="button" onClick={() => setActiveTab('care')}>Hướng dẫn bảo quản</button>
+          <button className={activeTab === 'return' ? 'active' : ''} type="button" onClick={() => setActiveTab('return')}>Chính sách đổi trả</button>
         </div>
 
         <div className="product-tab-content">
@@ -317,7 +307,7 @@ function ProductDetail({ route }) {
             {activeTab === 'description' && (
               <>
                 <RichText html={description} />
-                <p>Sản phẩm thích hợp để trưng bày, dùng trà, bàn khách hoặc làm quà tặng ý nghĩa.</p>
+                {/* <p>Sản phẩm thích hợp để trưng bày, dùng trà, bàn khách hoặc làm quà tặng ý nghĩa.</p> */}
               </>
             )}
             {activeTab === 'technical' && (
@@ -327,6 +317,8 @@ function ProductDetail({ route }) {
                 <div><dt>Bộ sưu tập</dt><dd>{product.collection || 'Đang cập nhật'}</dd></div>
               </dl>
             )}
+            {activeTab === 'care' && <RichText html={careGuide} />}
+            {activeTab === 'return' && <RichText html={returnPolicy} />}
           </div>
           <div className="product-tab-image">
             <ProductImage image={selectedImage || product.primaryImage} productName={product.name} />

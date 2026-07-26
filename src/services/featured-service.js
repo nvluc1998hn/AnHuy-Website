@@ -45,7 +45,9 @@
   }
 
   function formatCurrency(value) {
-    return Number(value || 0).toLocaleString('vi-VN') + 'đ';
+    // Giá 0 (hoặc trống) => hiển thị "Liên hệ trực tiếp" đồng bộ toàn site.
+    if (!Number(value)) return 'Liên hệ trực tiếp';
+    return Number(value).toLocaleString('vi-VN') + 'đ';
   }
 
   async function getFeaturedSection(code = 'best-seller') {

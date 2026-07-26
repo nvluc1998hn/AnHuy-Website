@@ -10,7 +10,9 @@
   /* Typography — mọi font-family/cỡ tiêu đề phải tham chiếu các token này,
      không viết cứng tên font trong file feature. */
   --font-sans: "Helvetica Neue", Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
+  /* Times New Roman đứng đầu: Georgia render sai ký tự tiếng Việt có dấu kép
+     (vd "Ấ" U+1EA4 bị tách dấu sắc thành ký tự rời). TNR render đúng 1 glyph. */
+  --font-serif: "Times New Roman", Georgia, serif;
 
   /* Thang cỡ chữ tiêu đề dùng chung giữa các màn hình */
   --text-hero: clamp(44px, 8vw, 92px);      /* hero trang chủ */

@@ -40,7 +40,12 @@ function ProductDetail({ product, onClose }) {
           <span>{product.collection}</span>
           <h3>{product.name}</h3>
           <strong>{product.price}</strong>
-          <p>{product.description}</p>
+          {/* Mô tả là rich text (HTML) nhập từ admin -> render qua dangerouslySetInnerHTML,
+              tránh lộ thẻ <p>/<br>/&nbsp; ra màn hình. */}
+          <div
+            className="detail-description rich-text"
+            dangerouslySetInnerHTML={{ __html: product.description || '' }}
+          />
           <dl>
             <div>
               <dt>Chất liệu</dt>
